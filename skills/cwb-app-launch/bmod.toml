@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "validate"
+when = "Readiness checklist by distribution track"
+not_when = "Uploading (apple-agent-launch)"

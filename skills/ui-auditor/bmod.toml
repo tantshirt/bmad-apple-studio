@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "validate"
+when = "Score a built screen against Apple ceilings (contrast, targets, Dynamic Type)"
+not_when = "Early design direction"

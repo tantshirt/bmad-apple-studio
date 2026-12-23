@@ -1,0 +1,9 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+persona = "Reel, content"
+phase = "anytime"
+when = "Preview videos, ads, walkthroughs, carousels, stills and logos for an Apple app"
+not_when = "App UI design (design-council)"

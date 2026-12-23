@@ -1,0 +1,9 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+persona = "Kit, Apple frameworks"
+phase = "plan"
+when = "Which Apple framework/kit does a job; framework plan for a PRD or architecture; entitlements, plist keys, OS minimums"
+not_when = "Writing the code (load the framework skill or bmad-build)"

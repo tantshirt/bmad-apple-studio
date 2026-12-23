@@ -1,0 +1,9 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+persona = "Tess, tester"
+phase = "validate"
+when = "Testing bible, simulator test passes, onion-order epic testing, bug reports"
+not_when = "Fixing bugs (bmad-build)"

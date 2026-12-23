@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "implement"
+when = "Image generation or editing features in the app"
+not_when = "Marketing images (image-gpt2)"

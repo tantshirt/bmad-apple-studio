@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "anytime"
+when = "App icon concepts, Icon Composer, appearances"
+not_when = "Other store art (apple-agent-studio)"

@@ -1,0 +1,62 @@
+[bmod]
+code = "apple"
+version = "1.1.0"
+update_source = "github:tantshirt/bmad-apple-studio/skills"
+skills = [
+  "16-social-carousel",
+  "17-cinematic-scene-workflow",
+  "18-hyperframes-assembly",
+  "app-icon",
+  "apple-agent-kit",
+  "apple-agent-launch",
+  "apple-agent-studio",
+  "apple-agent-tester",
+  "cwb-ai-image-flow",
+  "cwb-app-launch",
+  "cwb-local-first",
+  "cwb-mobile-ui",
+  "cwb-monetization",
+  "cwb-onboarding",
+  "cwb-ship-coach",
+  "design-council",
+  "image-gpt2",
+  "local-build",
+  "pr-style",
+  "studio-director",
+  "studio",
+  "theming",
+  "ui-auditor",
+]
+required_skills = [{ skill = "bmad", version = "7.0.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+recommended_skills = [
+  { skill = "bmad-agent-ux-designer", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-party-mode", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "swiftui-pro", source = "github:twostraws/SwiftUI-Agent-Skill" },
+  { skill = "swiftui-specialist", source = "github:artemnovichkov/xcode-skills/skills" },
+  { skill = "storekit", source = "github:dpearson2699/swift-ios-skills/skills" },
+  { skill = "app-store-review", source = "github:dpearson2699/swift-ios-skills/skills" },
+]
+scripts = ["scripts/install-pack.sh", "scripts/setup-mcp.sh"]
+pre_install_message = ""
+post_install_message = '''
+Apple Studio is ready: Kit (Apple frameworks), Lux (App Store launch), Reel (content and video), Tess (testing) and the Design Council, on top of BMad Method.
+
+Two more steps, once per project, from the project root:
+1. bash .claude/skills/bmod-apple/scripts/install-pack.sh   (public Apple skills: frameworks, Xcode 27, SwiftUI, ASO, shipping, video styles)
+2. bash .claude/skills/bmod-apple/scripts/setup-mcp.sh      (Xcode MCP + Apple docs MCP in .mcp.json)
+
+Then ask Kit what your app needs, or run party mode with the apple-team group.
+'''
+tour_highlights = [
+  { skills = ["apple-agent-kit"], text = "**Every Apple framework, mapped** — Kit knows all 400+ Apple technologies, loads the skill for each, checks the API in Apple's docs, and prices each choice in entitlements, privacy strings and OS minimums" },
+  { skills = ["apple-agent-launch"], text = "**TestFlight to App Store** — Lux runs readiness checks, App Review prep, metadata and assets through the asc CLI, and leaves Submit to you" },
+  { skills = ["design-council", "ui-auditor"], text = "**Design Council and Final Gate** — nine design-skill owners argue, Sally rules, nothing ships without a written verdict" },
+  { skills = ["apple-agent-studio", "studio", "studio-director"], text = "**Content from the real app** — preview videos, ads, walkthroughs and stills through the studio skills" },
+  { skills = ["apple-agent-tester"], text = "**One careful tester** — a testing bible, simulator passes in order, findings with screenshots" },
+]
+
+# Asked by `bmad setup`. Skills read the answer as modules.apple.platforms.
+[[bmod.config_questions]]
+key = "platforms"
+prompt = "Which Apple platforms does this app target (iOS, iPadOS, macOS, watchOS, tvOS, visionOS)? Read the Xcode project or project.yml first and propose what you find."
+default = "iOS, iPadOS"

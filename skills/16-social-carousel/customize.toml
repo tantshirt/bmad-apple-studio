@@ -1,0 +1,18 @@
+# Workflow customization for 16-social-carousel.
+# Team overrides: {project-root}/_bmad/custom/16-social-carousel.toml
+# User overrides: {project-root}/_bmad/custom/16-social-carousel.user.toml
+
+[workflow]
+
+activation_steps_prepend = []
+activation_steps_append = []
+
+persistent_facts = [
+  "file:{skill-root}/data/instagram-carousel-specs.md",
+  "file:{skill-root}/data/narrative-framework.md",
+  "file:{skill-root}/data/carousel-checklist.md",
+  "Carousel copy is written in plain text in the Slide Plan table before any image or video prompts.",
+  "Brand Kit hex and typography must be echoed in every slide prompt for visual continuity.",
+]
+
+on_complete = ""

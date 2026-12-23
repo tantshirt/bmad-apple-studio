@@ -1,0 +1,9 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+persona = "Lux, App Store launch"
+phase = "validate"
+when = "TestFlight, App Store submission, App Review, metadata, ASO, prices, featuring, asc CLI"
+not_when = "Building features"

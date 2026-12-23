@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "plan"
+when = "Offline data, storage choice, migrations, sync"
+not_when = "Server APIs"

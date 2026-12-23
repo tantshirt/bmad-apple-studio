@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "anytime"
+when = "Still images, posters, thumbnails, logos"
+not_when = "Video (studio)"

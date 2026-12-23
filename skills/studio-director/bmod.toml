@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "anytime"
+when = "Idea to finished video, guided"
+not_when = "One prompt (studio)"

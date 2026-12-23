@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "validate"
+when = "Design review of a screen, flow, icon, screenshot or video; Final Gate before shipping"
+not_when = "Writing the UX spec (Sally)"

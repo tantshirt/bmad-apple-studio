@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "anytime"
+when = "Seedance video prompt in the social carousels style"
+not_when = "Other styles (studio routes)"

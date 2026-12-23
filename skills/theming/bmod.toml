@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "implement"
+when = "Semantic color tokens, light and dark mode"
+not_when = "Brand direction (design-council)"

@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "anytime"
+when = "PR titles, PR bodies, commit messages, README voice"
+not_when = "Code review (bmad-code-review)"

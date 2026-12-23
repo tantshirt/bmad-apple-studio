@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "plan"
+when = "Paywalls, products, entitlements, restore"
+not_when = "StoreKit code details (storekit)"

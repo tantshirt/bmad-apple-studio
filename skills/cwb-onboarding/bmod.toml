@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "plan"
+when = "First-run onboarding, permission timing"
+not_when = "Later screens"

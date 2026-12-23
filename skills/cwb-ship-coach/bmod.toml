@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "analyze"
+when = "Turn an app idea into an MVP and first milestones"
+not_when = "A full PRD (bmad-agent-pm)"

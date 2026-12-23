@@ -1,0 +1,42 @@
+[module]
+role = "Apple app studio on top of BMad Method: frameworks (Kit), App Store launch (Lux), content (Reel), testing (Tess), Design Council."
+not_for = "Non-Apple platforms, web apps, or business finance (founder)."
+rules = [
+  "Ask Kit before committing a PRD or architecture to an Apple framework.",
+  "The owner presses Submit, posts content and changes prices; agents prepare.",
+  "Every public asset passes the design-council Final Gate.",
+]
+
+[[routes]]
+kind = "intent"
+when = "Which Apple framework or kit, entitlements, plist keys, OS minimums"
+recommend = "apple-agent-kit"
+topic = "apple/apple-studio"
+why = "Holds the full Apple technology catalog mapped to skills and verifies APIs in the docs MCP."
+
+[[routes]]
+kind = "intent"
+when = "TestFlight, App Store submission, review, metadata, ASO, featuring"
+recommend = "apple-agent-launch"
+alt = ["cwb-app-launch"]
+why = "Runs App Store Connect through the asc CLI and keeps Submit with the owner."
+
+[[routes]]
+kind = "intent"
+when = "Preview video, ads, walkthrough, social content, stills, logo"
+recommend = "apple-agent-studio"
+alt = ["studio", "studio-director", "image-gpt2"]
+why = "Routes to the studio skills and the Design Council Final Gate."
+
+[[routes]]
+kind = "intent"
+when = "Test a build, write a testing bible, test epics in order"
+recommend = "apple-agent-tester"
+why = "One tester, report only, evidence for every finding."
+
+[[routes]]
+kind = "intent"
+when = "Design review, final gate, is this ready to ship"
+recommend = "design-council"
+alt = ["ui-auditor"]
+why = "Charter-based council judged by Sally."

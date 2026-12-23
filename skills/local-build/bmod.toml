@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "implement"
+when = "Build and run on simulator or device, archives"
+not_when = "App Store upload (apple-agent-launch)"

@@ -1,0 +1,55 @@
+{
+  "name": "bmad-apple-studio",
+  "owner": {
+    "name": "tantshirt"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/tantshirt/bmad-apple-studio",
+  "repository": "https://github.com/tantshirt/bmad-apple-studio",
+  "keywords": [
+    "bmad",
+    "apple",
+    "ios",
+    "swiftui",
+    "xcode",
+    "app-store",
+    "design"
+  ],
+  "plugins": [
+    {
+      "name": "bmad-apple-studio",
+      "source": "./",
+      "description": "Apple app module for BMad Method 7: Kit (every Apple framework), Lux (TestFlight and App Store), Reel (launch content), Tess (testing) and the Design Council.",
+      "version": "1.1.0",
+      "author": {
+        "name": "tantshirt"
+      },
+      "skills": [
+        "./skills/bmod-apple",
+        "./skills/16-social-carousel",
+        "./skills/17-cinematic-scene-workflow",
+        "./skills/18-hyperframes-assembly",
+        "./skills/app-icon",
+        "./skills/apple-agent-kit",
+        "./skills/apple-agent-launch",
+        "./skills/apple-agent-studio",
+        "./skills/apple-agent-tester",
+        "./skills/cwb-ai-image-flow",
+        "./skills/cwb-app-launch",
+        "./skills/cwb-local-first",
+        "./skills/cwb-mobile-ui",
+        "./skills/cwb-monetization",
+        "./skills/cwb-onboarding",
+        "./skills/cwb-ship-coach",
+        "./skills/design-council",
+        "./skills/image-gpt2",
+        "./skills/local-build",
+        "./skills/pr-style",
+        "./skills/studio-director",
+        "./skills/studio",
+        "./skills/theming",
+        "./skills/ui-auditor"
+      ]
+    }
+  ]
+}
