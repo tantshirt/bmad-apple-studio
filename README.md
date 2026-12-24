@@ -27,7 +27,7 @@ Already have BMad 7 in the project? Add only this module:
 npx skills add tantshirt/bmad-apple-studio --skill '*' -a claude-code
 ```
 
-Then ask the BMad Agent for `bmad setup apple`, and run the two scripts above. Pin a release with `tantshirt/bmad-apple-studio#v1.1.0`.
+Then ask the BMad Agent for `bmad setup apple`, and run the two scripts above. Pin a release with `tantshirt/bmad-apple-studio#v1.2.0`.
 
 Needs: Node 20+, Python 3, git, Claude Code. For the Xcode MCP: Xcode 26.3 or later. For App Store work: `brew install asc`.
 
@@ -47,6 +47,8 @@ The installer reports three missing skills (`swiftui-pro`, `storekit`, `app-stor
 | Lux | "Lux, ship this to TestFlight" | Readiness checks, App Review prep, metadata, ASO, screenshots, prices and featuring nominations, through Xcode and the `asc` CLI. **Lux prepares; you press Submit.** |
 | Reel | "Reel, make a 15-second ad" | Preview videos, short ads, walkthroughs, carousels and stills made from the real app, routed through the studio skills. Shows a sample and a price before any paid generation. |
 | Tess | "Tess, test build 12 on iPad" | Writes the testing bible and runs simulator passes, one epic at a time. Reports findings with screenshots and does not fix them. |
+
+Every agent writes PRs and commits with **`pr-style`** (see [Writing PRs](#writing-prs)).
 
 The **Design Council** (`design-council`) is nine design-skill owners judged by Sally, BMad's UX designer. It writes a charter from your PRD, reviews screens, and runs the Final Gate on anything public. Party groups: `design-council` and `apple-team` (John, Winston, Kit, Sally, Lux, Reel, Tess).
 
@@ -75,6 +77,18 @@ The **Design Council** (`design-council`) is nine design-skill owners judged by 
 | `asc install-skills` | 25 App Store Connect skills, installed globally |
 
 These stay in their own repos so `npx skills update` keeps them current and their licenses stay with them. `install-pack.sh --global` puts them in `~/.claude/skills` for all projects instead.
+
+## Writing PRs
+
+`pr-style` writes PR titles, PR bodies and commit messages in one plain voice. Say "open a PR" or "write the commit message" and it:
+
+1. Writes a plain-verb title about what the user gets (`Let players undo the last move`, not `feat: undo stack`).
+2. Answers four questions in order: what changes for the user, what changed in the code, how we know it works, what is still open.
+3. Adds before/after screenshots and GIF recordings, captured with its Playwright scripts and pushed to a `pr-assets-*` branch.
+4. Lists exact test results and a **Not verified** line, so nothing is claimed that wasn't checked.
+5. Ends with one clear ask for the reviewer, and never mentions AI tools or adds AI attribution.
+
+It picks one of four skeletons (feature, fix with evidence, incident, review fixes) from `references/skeletons.md`. A repo's own PR template still wins on structure. The capture scripts need `npm install` in `skills/pr-style/scripts` once (Playwright).
 
 ## MCP servers
 

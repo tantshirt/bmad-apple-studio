@@ -23,7 +23,7 @@ Delete the asset branch only after the PR is merged *and* you no longer need the
 
 **Two flows side by side (mature form):**
 ```markdown
-| 10 USDC: opens, ticks through, settles | 25 USDC: stops at the guardrail |
+| Before: wrong tap stays on the board | After: Undo takes it back |
 | --- | --- |
 | <img src="<url>/1-pay-10-usdc.gif" width="380"> | <img src="<url>/2-blocked-25-usdc.gif" width="380"> |
 ```

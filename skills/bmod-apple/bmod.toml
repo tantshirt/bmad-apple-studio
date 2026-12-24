@@ -1,6 +1,6 @@
 [bmod]
 code = "apple"
-version = "1.1.0"
+version = "1.2.0"
 update_source = "github:tantshirt/bmad-apple-studio/skills"
 skills = [
   "16-social-carousel",
@@ -52,6 +52,7 @@ tour_highlights = [
   { skills = ["apple-agent-launch"], text = "**TestFlight to App Store** — Lux runs readiness checks, App Review prep, metadata and assets through the asc CLI, and leaves Submit to you" },
   { skills = ["design-council", "ui-auditor"], text = "**Design Council and Final Gate** — nine design-skill owners argue, Sally rules, nothing ships without a written verdict" },
   { skills = ["apple-agent-studio", "studio", "studio-director"], text = "**Content from the real app** — preview videos, ads, walkthroughs and stills through the studio skills" },
+  { skills = ["pr-style"], text = "**PRs people want to review** — plain titles, before/after screenshots and GIFs, exact test results, a Not verified line, and a clear ask; never mentions AI tools" },
   { skills = ["apple-agent-tester"], text = "**One careful tester** — a testing bible, simulator passes in order, findings with screenshots" },
 ]
 

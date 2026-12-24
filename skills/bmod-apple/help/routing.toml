@@ -5,6 +5,7 @@ rules = [
   "Ask Kit before committing a PRD or architecture to an Apple framework.",
   "The owner presses Submit, posts content and changes prices; agents prepare.",
   "Every public asset passes the design-council Final Gate.",
+  "Write every PR title, PR body and commit message with pr-style.",
 ]
 
 [[routes]]
@@ -40,3 +41,9 @@ when = "Design review, final gate, is this ready to ship"
 recommend = "design-council"
 alt = ["ui-auditor"]
 why = "Charter-based council judged by Sally."
+
+[[routes]]
+kind = "intent"
+when = "Write or open a PR, PR description, commit message"
+recommend = "pr-style"
+why = "Plain titles, what changed and how we know it works, screenshots and GIFs, a Not verified line, a closing ask, and no AI attribution."

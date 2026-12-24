@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- `pr-style` is now part of the module rules, the help routes and the setup tour, and has its own README section.
+
 ## 1.1.0
 
 - Public release.
