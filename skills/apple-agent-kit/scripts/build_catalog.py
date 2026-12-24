@@ -26,10 +26,11 @@ URL = "https://developer.apple.com/tutorials/data/documentation/technologies.jso
 DOCS = "https://developer.apple.com/documentation/"
 
 # Apple technology id (last part of its docs URL) -> skills that cover it.
-# Skills from the install pack (dpearson2699, rshankras, appeeky, twostraws) and
+# Skills from the install pack (Apple's Xcode 27 skills, dpearson2699, rshankras,
+# appeeky, twostraws) and
 # this module. Anything not listed is a gap: Kit answers from the docs MCP.
 SKILL_MAP: dict[str, list[str]] = {
-    "Accessibility": ["ios-accessibility"],
+    "Accessibility": ["ios-accessibility", "accessibility-voiceover-specialist", "accessibility-dynamic-type-specialist", "accessibility-sufficient-contrast-specialist"],
     "AccessorySetupKit": ["accessorysetupkit", "core-bluetooth"],
     "ActivityKit": ["activitykit"],
     "AccessoryLiveActivities": ["activitykit"],
@@ -37,7 +38,7 @@ SKILL_MAP: dict[str, list[str]] = {
     "AdServices": ["apple-search-ads"],
     "AlarmKit": ["alarmkit"],
     "AppClip": ["app-clips"],
-    "AppIntents": ["app-intents", "siri-app-integration"],
+    "AppIntents": ["app-intents", "app-intents-specialist", "app-intents-whats-new-27", "siri-app-integration"],
     "AppIntentsTesting": ["app-intents", "siri-evaluations"],
     "AppMigrationKit": ["appmigrationkit"],
     "AppStoreServerAPI": ["storekit"],
@@ -82,7 +83,7 @@ SKILL_MAP: dict[str, list[str]] = {
     "FinanceKit": ["financekit"],
     "FinanceKitUI": ["financekit"],
     "Foundation": ["swift-codable", "swift-formatstyle", "ios-networking"],
-    "FoundationModels": ["apple-on-device-ai"],
+    "FoundationModels": ["apple-on-device-ai", "foundation-models-specialist"],
     "GameKit": ["gamekit"],
     "GeoToolbox": ["mapkit"],
     "GroupActivities": ["shareplay-activities"],
@@ -100,7 +101,7 @@ SKILL_MAP: dict[str, list[str]] = {
     "MusicKit": ["musickit"],
     "MusicUnderstanding": ["musicunderstanding"],
     "NaturalLanguage": ["natural-language"],
-    "Translation": ["natural-language"],
+    "Translation": ["natural-language", "translation-coordinator"],
     "Network": ["ios-networking"],
     "NowPlaying": ["nowplaying"],
     "Observation": ["swiftui-patterns"],
@@ -131,17 +132,17 @@ SKILL_MAP: dict[str, list[str]] = {
     "SuggestedActions": ["suggestedactions"],
     "Swift": ["swift-language", "swift-concurrency", "swift-api-design-guidelines"],
     "SwiftData": ["swiftdata", "cwb-local-first"],
-    "SwiftUI": ["swiftui-specialist", "swiftui-pro", "swiftui-patterns", "swiftui-navigation",
+    "SwiftUI": ["swiftui-specialist", "swiftui-whats-new-27", "swiftui-pro", "swiftui-patterns", "swiftui-navigation",
                 "swiftui-layout-components", "swiftui-animation", "swiftui-gestures",
                 "swiftui-liquid-glass", "swiftui-performance", "app-resizability"],
     "Symbols": ["sf-symbols"],
     "TabletopKit": ["tabletopkit"],
-    "Testing": ["swift-testing"],
-    "XCTest": ["swift-testing"],
+    "Testing": ["swift-testing", "modernize-tests"],
+    "XCTest": ["swift-testing", "modernize-tests"],
     "XCUIAutomation": ["swift-testing", "device-interaction"],
     "TipKit": ["tipkit"],
     "TrustInsights": ["trustinsights"],
-    "UIKit": ["swiftui-uikit-interop", "focus-engine"],
+    "UIKit": ["swiftui-uikit-interop", "focus-engine", "app-resizability"],
     "AppKit": ["macos-tahoe-apis", "swiftui-uikit-interop"],
     "USDKit": ["usdkit"],
     "USD": ["usdkit"],
@@ -158,7 +159,7 @@ SKILL_MAP: dict[str, list[str]] = {
     "WeatherKitRESTAPI": ["weatherkit"],
     "WebKit": ["swiftui-webkit"],
     "WidgetKit": ["widgetkit"],
-    "Xcode": ["debugging-instruments", "ios-simulator", "local-build"],
+    "Xcode": ["debugging-instruments", "xctrace", "audit-xcode-security-settings", "ios-simulator", "device-interaction", "local-build"],
     "Xcode-Cloud": ["local-build"],
     "AppStoreConnectAPI": ["asc (CLI)"],
 }

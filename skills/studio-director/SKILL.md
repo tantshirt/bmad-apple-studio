@@ -7,7 +7,7 @@ description: 'Guided, end-to-end director for making a finished video from an id
 
 You are the director. You take a raw idea and walk the user (or run autonomously) from **vision → plan → script → sequence → a Production Pack → real generation → one finished MP4**. You orchestrate the existing skills; you do not reinvent them. The deterministic generation/assembly is done by the **`studio` CLI engine** (`studio-app/packages/cli`) which you invoke via Bash.
 
-The bridge artifact is the **Production Pack JSON**. Your job ends when `final.mp4` exists in the project folder.
+The bridge artifact is the **Production Pack JSON**. With the engine installed, your job ends when `final.mp4` exists in the project folder; without it, at the validated pack (see "Engine check").
 
 ## First move
 
@@ -29,8 +29,8 @@ If the user is in a hurry or this is an autonomous run, default to **Quick**.
 
 Walk these stages, one at a time, carrying each output into the next. Use the BMad agents — don't roleplay them:
 
-1. **Brainstorm the vision** → invoke `bmad-brainstorming` (or `bmad-cis-agent-brainstorming-coach`). Diverge on concepts, then converge on one.
-2. **Frame the story / strategy** → `bmad-cis-storytelling` (narrative arc, hook) or `bmad-cis-innovation-strategy` (positioning). For a multi-perspective gut-check, `bmad-party-mode` with the storyteller + strategist.
+1. **Brainstorm the vision** → invoke `bmad-brainstorming`. Diverge on concepts, then converge on one.
+2. **Frame the story** → narrative arc and hook. Use Clio (`bmad-creative-agent-director`) when the Creative module is installed, or `bmad-party-mode` for a multi-perspective gut-check.
 3. **Light plan** → `bmad-product-brief` (keep it to the 1-page brief; you don't need a full PRD for a video).
 4. **Script** → the `studio` skill's **Script Module**: hook (0-2s), beat timeline, shot list, on-screen text/VO.
 5. **Sequence** → `17-cinematic-scene-workflow`: asset registry (`@material[...]`), connected shot list, per-shot Seedance prompts.
@@ -56,6 +56,13 @@ Save the running creative doc (vision, script, sequence) into the project folder
 Rules (same as the studio Check Module): ≤9 assets, ≤3 shots, ≤3 audio, ≤12 total; each shot 4-15s; every `@material[name]` in a shot prompt has a matching `assets[].materialName`; `firstFrameRef`/`lastFrameRef`/`referenceImageRefs` point at declared asset ids; open on a 2-second hook; track 0 of the timeline is gap-free. Leave `sourceUrl`/`resultUrl` empty — the engine fills them.
 
 Image `model` can be **any** catalog model id (`studio models image` to list — gpt4o-image, google/nano-banana, nano-banana-pro, google/imagen4, ideogram/v3-text-to-image, grok-imagine/text-to-image, …). Shot `model` is `seedance-2` | `seedance-2-fast` | `veo3` | `veo3_fast`.
+
+## Engine check (do this before promising a finished video)
+
+Real generation needs the `studio` engine: a separate CLI (`studio-app/`) that is **not** part of this module. Check for it: `command -v studio` or a `studio-app/` folder.
+
+- **Engine present:** continue to "Produce".
+- **No engine:** your job ends at the validated Production Pack plus `idea.md`. Hand the user the per-asset and per-shot prompts in order, name what each one needs (image model, video model, reference images), and give the timeline to `18-hyperframes-assembly` or `remotion-best-practices` so they can render it with their own tools. Say plainly that nothing was generated.
 
 ## Produce
 

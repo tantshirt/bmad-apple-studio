@@ -9,7 +9,7 @@ Emit **one production-ready GPT Image 2 prompt per slide** with Brand Kit palett
 ## Reference
 
 - `image-gpt2` skeleton and Pattern 4 (series continuity)
-- Project exemplar: `MaximumLab_Skims_ImagePrompts.md` (numbered prompts + shared PALETTE block)
+- Format: numbered prompts under one shared PALETTE block
 
 ## Sequence
 

@@ -1,6 +1,6 @@
 [bmod]
 code = "apple"
-version = "1.2.0"
+version = "1.3.0"
 update_source = "github:tantshirt/bmad-apple-studio/skills"
 skills = [
   "16-social-carousel",
@@ -36,14 +36,16 @@ recommended_skills = [
   { skill = "storekit", source = "github:dpearson2699/swift-ios-skills/skills" },
   { skill = "app-store-review", source = "github:dpearson2699/swift-ios-skills/skills" },
 ]
-scripts = ["scripts/install-pack.sh", "scripts/setup-mcp.sh"]
+scripts = ["scripts/setup.sh", "scripts/install-pack.sh", "scripts/setup-mcp.sh"]
 pre_install_message = ""
 post_install_message = '''
 Apple Studio is ready: Kit (Apple frameworks), Lux (App Store launch), Reel (content and video), Tess (testing) and the Design Council, on top of BMad Method.
 
-Two more steps, once per project, from the project root:
-1. bash .claude/skills/bmod-apple/scripts/install-pack.sh   (public Apple skills: frameworks, Xcode 27, SwiftUI, ASO, shipping, video styles)
-2. bash .claude/skills/bmod-apple/scripts/setup-mcp.sh      (Xcode MCP + Apple docs MCP in .mcp.json)
+One more step, once per project, from the project root:
+
+    bash _bmad/apple/scripts/setup.sh
+
+It installs the public Apple skills (Xcode 27, frameworks, SwiftUI, ASO, shipping, video styles) and writes the Xcode and Apple docs MCP servers to .mcp.json. Skip it if you already ran it.
 
 Then ask Kit what your app needs, or run party mode with the apple-team group.
 '''

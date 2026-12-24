@@ -1,42 +1,39 @@
 #!/usr/bin/env bash
-# Installs the public Apple skills this module builds on, into the current project.
-# They come from their own repos (pinned by the skills lock file), so they stay
-# up to date with `npx skills update` and are never copied into this repo.
+# Installs the public skills this module builds on. They come from their own
+# repos, so `npx skills update` keeps them current and their licenses stay
+# with them. Safe to run again. A source that fails is skipped and listed at
+# the end.
 #
 # Usage: bash install-pack.sh [--global]
-set -euo pipefail
+#   --global  install for all projects (~/.claude/skills) instead of this one
+set -uo pipefail
 
 SCOPE="-p"; DEST=".claude/skills"
 [[ "${1:-}" == "--global" ]] && SCOPE="-g" && DEST="$HOME/.claude/skills"
-ADD=(npx -y skills@latest add "$SCOPE" -a claude-code -y --no-telemetry)
+FAILED=()
 
-echo "1/8 Xcode 27 skills from Apple (artemnovichkov mirror, 22 skills)"
-"${ADD[@]}" artemnovichkov/xcode-skills -s '*'
+add() {  # add "<label>" <repo> [skills CLI flags]
+  local label="$1"; shift
+  echo "== $label"
+  npx -y skills@latest add "$SCOPE" -a claude-code -y --no-telemetry "$@" >/dev/null 2>&1 \
+    && echo "   ok" || { echo "   FAILED"; FAILED+=("$label"); }
+}
 
-echo "2/8 Apple framework skills (dpearson2699, ~98 skills)"
-"${ADD[@]}" dpearson2699/swift-ios-skills -s '*'
-
-echo "3/8 SwiftUI review (twostraws)"
-"${ADD[@]}" twostraws/SwiftUI-Agent-Skill -s swiftui-pro
-
-echo "4/8 App Store preflight"
-"${ADD[@]}" truongduy2611/app-store-preflight-skills
-
-echo "5/8 ASO and store growth (appeeky)"
-"${ADD[@]}" appeeky/aso-skills -s aso-audit -s apple-search-ads -s keyword-research \
-  -s metadata-optimization -s screenshot-optimization -s app-preview-video \
+add "Xcode 27 skills written by Apple (22)"    artemnovichkov/xcode-skills -s '*'
+add "Apple framework skills (98)"              dpearson2699/swift-ios-skills -s '*'
+add "SwiftUI review"                           twostraws/SwiftUI-Agent-Skill -s swiftui-pro
+add "App Store preflight"                      truongduy2611/app-store-preflight-skills
+add "ASO and store growth (9)"                 appeeky/aso-skills -s aso-audit -s apple-search-ads \
+  -s keyword-research -s metadata-optimization -s screenshot-optimization -s app-preview-video \
   -s in-app-events -s custom-product-pages -s paywall-optimization
+add "Shipping (13)"                            rshankras/claude-code-apple-skills -s privacy-manifests \
+  -s featuring-nomination -s rejection-handler -s review-prompt -s whats-new -s sf-symbols \
+  -s app-store-assets -s permission-priming -s account-deletion -s privacy-policy -s watchOS \
+  -s visionos -s macos-tahoe-apis
+add "Video in code (Remotion)"                 remotion-dev/skills -s remotion-best-practices
+add "UI polish and audit (impeccable)"         pbakaus/impeccable -s impeccable
 
-echo "6/8 Shipping gaps (rshankras)"
-"${ADD[@]}" rshankras/claude-code-apple-skills -s privacy-manifests -s featuring-nomination \
-  -s rejection-handler -s review-prompt -s whats-new -s sf-symbols -s app-store-assets \
-  -s permission-priming -s account-deletion -s privacy-policy -s watchOS -s visionos \
-  -s macos-tahoe-apis
-
-echo "7/8 Video (Remotion)"
-"${ADD[@]}" remotion-dev/skills -s remotion-best-practices
-
-echo "8/8 Seedance video style skills (cth9191, 15 skills)"
+echo "== Seedance video style skills (15)"
 # Fetched from the author's repo at a pinned commit. Their frontmatter names
 # don't match the folder names and some descriptions break YAML, which makes
 # the skills CLI skip them, so they are copied and fixed here instead.
@@ -66,18 +63,23 @@ for d in sorted(src.iterdir()):
         text = re.sub(r"^description: (.*)$", quote, text, count=1, flags=re.M)
         f.write_text(text)
     done += 1
-print(f"Copied {done} Seedance skills into {dest}")
+print(f"   ok ({done} copied into {dest})")
 PY
 else
-  echo "Could not fetch $SEEDANCE_REPO; skipping the Seedance skills"
+  echo "   FAILED"; FAILED+=("Seedance video style skills")
 fi
 rm -rf "$TMP"
 
+echo "== App Store Connect skills (25, always installed for all projects)"
 if command -v asc >/dev/null 2>&1; then
-  echo "App Store Connect CLI found: adding its skill pack"
-  asc install-skills || echo "asc install-skills failed; run it by hand later"
+  asc install-skills >/dev/null 2>&1 && echo "   ok" || { echo "   FAILED"; FAILED+=("asc skills (run: asc install-skills)"); }
 else
-  echo "App Store Connect CLI not found. Install: brew install asc"
+  echo "   skipped: asc not found. Install it with: brew install asc, then run this again"
 fi
 
-echo "Done. Run: npx skills ls"
+if (( ${#FAILED[@]} )); then
+  echo; echo "Not installed (check your network, then run this script again):"
+  printf '  - %s\n' "${FAILED[@]}"
+  exit 1
+fi
+echo "Done. List them with: npx skills ls"

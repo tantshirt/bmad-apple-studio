@@ -19,7 +19,9 @@ Apple Studio sits on top of BMad Method for anyone building Apple apps (iPhone, 
 - **Tess** (`apple-agent-tester`): testing bible and simulator test passes, one epic at a time, report only.
 - **Design Council** (`design-council`): nine design-skill owners judged by Sally; the Final Gate before anything ships.
 
-The public Apple skills (about 130: every framework, SwiftUI, ASO, shipping) are installed by `bmod-apple/scripts/install-pack.sh`. The MCPs (Xcode, Apple docs) are written to `.mcp.json` by `bmod-apple/scripts/setup-mcp.sh`.
+One script finishes the setup, once per project: `bash _bmad/apple/scripts/setup.sh`. It installs the public Apple skills (about 200: Xcode 27, every framework, SwiftUI, ASO, shipping, video styles) and writes the Xcode and Apple docs MCP servers to `.mcp.json`. If Kit reports missing skills, this script has not run.
+
+PRs and commit messages go through `pr-style`.
 
 ## Match the situation
 

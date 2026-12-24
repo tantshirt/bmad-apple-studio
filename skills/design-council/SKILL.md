@@ -15,19 +15,22 @@ from the plan.
 
 ## Conventions
 
-- `{project-root}` is this repo's root.
+- `{project-root}` is the nearest folder containing `_bmad/`. `{skill-root}` is this skill's folder.
 - **Charter:** `{project-root}/design/council/CHARTER.md`. Holds every project-specific fact (product, users, surfaces, brand law, claims law, conflicts, ceilings).
 - **Roster:** the Apple Studio module's `roster.toml` (beside `bmod-apple/bmod.toml`), party group `design-council`. Project tuning goes in `_bmad/custom/bmad-party-mode.toml`, which overrides members by `code`.
-- **Upstream repos:** `{project-root}/design/council/vendor/<repo>/`. If missing, shallow-clone them (`git clone --depth 1`):
-  - nils: https://github.com/emilkowalski/skills (motion, apple-design)
-  - wren: https://github.com/ConardLi/garden-skills (grounding, image prompting)
-  - sol: https://github.com/elayadesign/ai-design-skills (strategy, copy)
-  - ravi: https://github.com/MengTo/Skills (recipes, media)
-  - plumb: https://github.com/jakubkrehel/skills (interface-review)
-  - indigo: https://github.com/codeswithroh/tastemaker (style extraction)
-  - fovea: https://github.com/Owl-Listener/designer-skills (design-critique, critique-visual-hierarchy)
-  - hollis: the `impeccable` skill (already installed globally)
-  - kestrel: no repo; owns the charter's brand law and claims law
+- **Upstream repos:** `{project-root}/design/council/vendor/<folder>/`, one per member. If the folder is missing, run `bash {skill-root}/scripts/fetch-vendor.sh` from the project root (it clones them and adds the folder to `.gitignore`):
+
+  | Member | Folder | Repo | Owns |
+  |---|---|---|---|
+  | Nils | `emilkowalski` | emilkowalski/skills | motion, apple-design |
+  | Wren | `conardli-garden` | ConardLi/garden-skills | grounding, image prompting |
+  | Sol | `elaya` | elayadesign/ai-design-skills | strategy, copy |
+  | Ravi | `mengto` | MengTo/Skills | recipes, media |
+  | Plumb | `jakubkrehel` | jakubkrehel/skills | interface-review |
+  | Indigo | `tastemaker` | codeswithroh/tastemaker | style extraction |
+  | Fovea | `owl-listener` | Owl-Listener/designer-skills | design-critique, visual hierarchy |
+  | Hollis | (none) | the `impeccable` skill, installed by the module's setup script | implementation, ceilings |
+  | Kestrel | (none) | the charter | brand law, claims law |
 - Work products land in `design/council/<topic>/`. Gate verdicts in `design/council/gate/`.
 
 ## On activation

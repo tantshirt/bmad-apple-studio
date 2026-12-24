@@ -7,7 +7,7 @@ description: 'Assemble generated stills and clips into ONE finished video using 
 
 You turn a *set of assets* (stills from GPT Image / GPT-4o, clips from Seedance/Veo, audio) into a single **deterministic, frame-perfect MP4** using **Hyperframes** — HeyGen's HTML-as-video renderer (headless Chrome frame-seek + FFmpeg). This is the final step of the studio loop: after the prompt brain authors prompts and kie.ai generates the media, assembly composes them on a timeline.
 
-Your deliverable is the **`timeline` block of a Production Pack** (JSON) — and, when asked, the raw composition HTML. The studio-app server (`/api/render`) converts the timeline into a Hyperframes project and renders it.
+Your deliverable is the **`timeline` block of a Production Pack** (JSON) — and, when asked, the raw composition HTML. The timeline converts directly into a Hyperframes project (see "Render it").
 
 ## Mental model
 
@@ -82,11 +82,15 @@ Track 0 is gap-free for the full 12s; text sits on track 1; the music bed spans 
 
 ## Render it
 
-The studio-app server renders via the Hyperframes CLI:
+Write `index.html` and `hyperframes.json` from the timeline into a folder, then run the Hyperframes CLI there:
 
-- `POST /api/render` with `{ packId }` (or `{ pack }`) → returns a render id; the dashboard's Assembly panel polls status and plays `/renders/<id>/final.mp4`.
-- Under the hood it writes `index.html` + `hyperframes.json` and runs `hyperframes render . --output final.mp4` (headless Chrome + FFmpeg, both required locally; `hyperframes doctor` checks them).
+```bash
+hyperframes doctor                      # checks headless Chrome and FFmpeg
+hyperframes render . --output final.mp4
+```
+
+If the separate `studio-app` engine is installed, it does the same through `POST /api/render` with `{ pack }`.
 
 ## Hand back
 
-Return the `timeline` JSON (or full pack), a one-line note on the track layout and total duration, and — if any `ref` lacks a generated URL yet — list which assets/shots still need to be run through kie.ai before the render will look right.
+Return the `timeline` JSON (or full pack), a one-line note on the track layout and total duration, and — if any `ref` lacks a generated URL yet — list which assets/shots still need to be generated before the render will look right.

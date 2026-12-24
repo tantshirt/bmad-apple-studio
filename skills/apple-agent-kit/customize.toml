@@ -49,4 +49,4 @@ prompt = "Run uv run {skill-root}/scripts/build_catalog.py and report the new to
 [[agent.menu]]
 code = "CHK"
 description = "Check which catalog skills are missing from this project"
-prompt = "List every skill named in references/catalog.md that is not installed under .agents/skills or .claude/skills, then follow 'Missing skills'."
+prompt = "List every skill named in references/catalog.md that is not installed in the project or global skills folders, then follow 'Missing skills'."

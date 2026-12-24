@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0
+
+- One setup script: `setup.sh` installs the public skills and writes the MCP servers. A source that fails is listed at the end, not fatal.
+- Kit, Lux and Tess now read the platforms chosen in `bmad setup apple`.
+- The Design Council's reference repos download with one script into fixed folders, and `impeccable` is installed for Hollis.
+- Kit's catalog maps the Xcode 27 skills (App Intents, Foundation Models, accessibility, testing, xctrace).
+- Reel's skills say plainly when no render engine is present and stop at prompts and timelines.
+- `16-social-carousel` no longer reads a BMad 6 config file.
+- `pr-style`: simulator capture steps added; eight unrelated one-off scripts removed.
+- Tess: the test time limit uses `xcodebuild` options that exist on macOS.
+- Logos resized; the repo is 4 MB smaller. README rewritten around one install path and the workflow.
+
 ## 1.2.0
 
 - `pr-style` is now part of the module rules, the help routes and the setup tour, and has its own README section.

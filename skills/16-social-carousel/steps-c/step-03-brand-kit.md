@@ -4,7 +4,7 @@
 
 ## STEP GOAL
 
-Replace intake notes with a locked **Brand Kit** block modeled on MaximumLab `PALETTE & STYLE SYSTEM`.
+Replace intake notes with a locked **Brand Kit** block (a `PALETTE & STYLE SYSTEM` section every prompt repeats).
 
 ## Sequence
 

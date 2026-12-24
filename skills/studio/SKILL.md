@@ -101,7 +101,7 @@ Route one-shot cinematic prompts to `01-cinematic`. Route multi-scene, connected
 
 ### Production & Assembly
 
-Use when the user wants to move past prompts into actually generating media or stitching a final cut. This lane is the bridge to **studio-app** (the Bun + TypeScript dashboard under `studio-app/`) which runs prompts against the **kie.ai** API and assembles the result with **Hyperframes**.
+Use when the user wants to move past prompts into actually generating media or stitching a final cut. This lane ends in a **Production Pack**: one JSON file holding every prompt and the timeline. A separate render engine (`studio-app`, not part of this module) can run a pack against the **kie.ai** API and assemble it with **Hyperframes**. Without that engine, the pack is the hand-off: the user runs the prompts in their own tools and renders the timeline with `18-hyperframes-assembly` or Remotion. Never say something was generated when only the pack exists.
 
 Offer these options when the user needs a menu:
 
@@ -133,7 +133,7 @@ Rules for a valid pack (same as the Check Module): ≤9 assets, ≤3 shots, ≤3
 - **SCRIPT** - if the user asks for script, narration, beats, hook copy, or shot list, produce a timed script module first, then offer to turn it into the matching image, c-dance, or cinematic workflow.
 - **CAROUSEL** - if the user wants carousel, slides, swipe, multi-slide, card post, IG carousel, or slide deck, route to `16-social-carousel`.
 - **ASSEMBLE** - if the user wants to stitch, combine, sequence, montage, edit together, or "put together" generated stills/clips into one final video, route to `18-hyperframes-assembly`.
-- **PRODUCE** - if the user wants to actually generate (not just prompt) or asks for a Production Pack, use Export Production Pack mode and point them at the studio-app dashboard.
+- **PRODUCE** - if the user wants to actually generate (not just prompt) or asks for a Production Pack, use Export Production Pack mode, then follow the engine check in `studio-director`.
 
 When multiple lanes match, prefer the user's explicit lane. Otherwise choose by deliverable: still image -> Image Generation; moving video -> c-dance; cinematic shot continuity or multi-scene planning -> Cinematic Scenes; final stitched video or real generation -> Production & Assembly.
 
@@ -149,8 +149,6 @@ When the user needs words or structure before a prompt, produce:
 After delivering, ask whether to convert it into Image Generation, c-dance, or Cinematic Scenes output.
 
 ## Check Module
-
-These limits are the single source of truth shared with studio-app's `validatePack()` (in `studio-app/packages/shared/seedance-limits.ts`). Keep the two in lockstep — if one changes, change both.
 
 For Seedance/c-dance prompts, validate:
 

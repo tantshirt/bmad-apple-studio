@@ -11,7 +11,7 @@ Initialize the carousel artifact, detect continuation, set `carouselSlug`, and c
 - Read this file completely before acting.
 - Facilitator mode: confirm with user before heavy generation.
 - Do not load step-02 until user selects **C** (Continue) at the menu.
-- Speak in `{communication_language}`.
+- Speak in the user's language.
 
 ## Sequence
 
@@ -28,7 +28,7 @@ Create `{project-root}/_bmad-output/carousel-artifacts/` if missing.
 
 ### 3. Fresh setup
 
-**A. Discover context** (optional): scan `{project-root}` for `*brief*.md`, brand docs, `MaximumLab_*.md`, `project-context.md`. List findings; ask if user wants any loaded into `inputDocuments`.
+**A. Discover context** (optional): scan `{project-root}` for `*brief*.md`, brand docs, `design/council/CHARTER.md`, `project-context.md`. List findings; ask if user wants any loaded into `inputDocuments`.
 
 **B. Format detection**
 

@@ -82,21 +82,35 @@ Length: 1–6k characters. Shorter is better. Long tables go in `<details>`.
 
 ## Media (UI changes)
 
-Scripts live in `~/.claude/skills/pr-style/scripts/`. Details and embed snippets: `references/media.md`.
+Scripts are in this skill's `scripts/` folder (`{skill-root}/scripts`). Details and embed snippets: `references/media.md`.
+
+**Apple apps: capture from the simulator.**
 
 ```bash
-S=~/.claude/skills/pr-style/scripts
-# screenshots at desktop 1440 + phone 390
-node $S/capture.mjs shot --url http://localhost:3000/status --out ./pr-media/after --name status
-# record a flow, then make a GIF
-node $S/capture.mjs record --url http://localhost:3000 --steps flow.json --out ./pr-media --name 1-pay-10-usdc
-bash $S/to-gif.sh ./pr-media/1-pay-10-usdc.webm
-# push to an orphan branch pr-assets-<slug> and print embed URLs
-bash $S/push-assets.sh live-card ./pr-media
+xcrun simctl io booted screenshot ./pr-media/after/1-board-iphone.png
+xcrun simctl io booted recordVideo ./pr-media/1-undo.mov    # Ctrl-C to stop
+bash {skill-root}/scripts/to-gif.sh ./pr-media/1-undo.mov
+```
+
+Take one iPhone and one iPad shot when the layout differs. The Xcode MCP or `device-interaction` can drive the app while recording.
+
+**Web pages: capture with Playwright** (run `npm install` in `scripts/` once).
+
+```bash
+S={skill-root}/scripts
+node $S/capture.mjs shot --url http://localhost:3000/status --out ./pr-media/after --name status   # desktop 1440 + phone 390
+node $S/capture.mjs record --url http://localhost:3000 --steps flow.json --out ./pr-media --name 1-flow
+bash $S/to-gif.sh ./pr-media/1-flow.webm
+```
+
+**Then host the files:**
+
+```bash
+bash {skill-root}/scripts/push-assets.sh <slug> ./pr-media    # orphan branch pr-assets-<slug>, prints embed URLs
 ```
 
 Capture **before** shots from the base branch first (`git stash` or a second checkout), then **after** on your branch. Number files in reading order: `1-…`, `2-…`. Don't commit `pr-media/` to the feature branch.
 
-## Real examples
+## Examples
 
 `references/examples.md` has two full PR bodies in this style (feature with recordings, fix with evidence).

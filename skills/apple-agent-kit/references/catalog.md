@@ -8,7 +8,7 @@ Generated 2026-12-24 from https://developer.apple.com/tutorials/data/documentati
 
 | Technology | What it does | Skills |
 |---|---|---|
-| [Accessibility](https://developer.apple.com/documentation/Accessibility) | Make your apps accessible to everyone who uses Apple devices. | `ios-accessibility` |
+| [Accessibility](https://developer.apple.com/documentation/Accessibility) | Make your apps accessible to everyone who uses Apple devices. | `ios-accessibility`, `accessibility-voiceover-specialist`, `accessibility-dynamic-type-specialist`, `accessibility-sufficient-contrast-specialist` |
 | [Accessory Notifications](https://developer.apple.com/documentation/AccessoryNotifications) | Receive forwarded iOS system notifications on an accessory that you develop. | gap: docs MCP |
 | [Accessory Live Activities](https://developer.apple.com/documentation/AccessoryLiveActivities) | Forward Live Activity alerts from iPhone to an accessory you develop. | `activitykit` |
 | [Account Data Transfer](https://developer.apple.com/documentation/AccountDataTransfer) | Download App Store information, app install, and push notification activity on behalf of people who use your app. | gap: docs MCP |
@@ -26,7 +26,7 @@ Generated 2026-12-24 from https://developer.apple.com/tutorials/data/documentati
 | [EnergyKit](https://developer.apple.com/documentation/EnergyKit) | Provide grid forecasts and energy insights to help people optimize their electricity usage. | `energykit` |
 | [Evaluations](https://developer.apple.com/documentation/Evaluations) | Measure the quality of your app’s intelligence-powered features. | `evaluations` |
 | [Foundation](https://developer.apple.com/documentation/Foundation) | Access essential data types, collections, and operating-system services to define the base layer of functionality for your app. | `swift-codable`, `swift-formatstyle`, `ios-networking` |
-| [Foundation Models](https://developer.apple.com/documentation/FoundationModels) | Perform tasks with models that specialize in language understanding, structured output, and tool calling. | `apple-on-device-ai` |
+| [Foundation Models](https://developer.apple.com/documentation/FoundationModels) | Perform tasks with models that specialize in language understanding, structured output, and tool calling. | `apple-on-device-ai`, `foundation-models-specialist` |
 | [GeoToolbox](https://developer.apple.com/documentation/GeoToolbox) | Determine place descriptor information for map coordinates. | `mapkit` |
 | [HomeExtensions](https://developer.apple.com/documentation/HomeExtensions) | Add custom UI to the Home app, to configure and control accessories. | gap: docs MCP |
 | [hvf](https://developer.apple.com/documentation/hvf) | Render Hierarchical Variable Font (HVF) glyph outlines, and support font editors and related tools. | gap: docs MCP |
@@ -45,7 +45,7 @@ Generated 2026-12-24 from https://developer.apple.com/tutorials/data/documentati
 | [StateReporting](https://developer.apple.com/documentation/StateReporting) | Communicate your app’s state to the system to improve diagnostic actionability. | gap: docs MCP |
 | [Swift](https://developer.apple.com/documentation/Swift) | Build apps using a powerful open language. | `swift-language`, `swift-concurrency`, `swift-api-design-guidelines` |
 | [SwiftData](https://developer.apple.com/documentation/SwiftData) | Write your model code declaratively to add managed persistence and efficient model fetching. | `swiftdata`, `cwb-local-first` |
-| [SwiftUI](https://developer.apple.com/documentation/SwiftUI) | Declare the user interface and behavior for your app on every platform. | `swiftui-specialist`, `swiftui-pro`, `swiftui-patterns`, `swiftui-navigation`, `swiftui-layout-components`, `swiftui-animation`, `swiftui-gestures`, `swiftui-liquid-glass`, `swiftui-performance`, `app-resizability` |
+| [SwiftUI](https://developer.apple.com/documentation/SwiftUI) | Declare the user interface and behavior for your app on every platform. | `swiftui-specialist`, `swiftui-whats-new-27`, `swiftui-pro`, `swiftui-patterns`, `swiftui-navigation`, `swiftui-layout-components`, `swiftui-animation`, `swiftui-gestures`, `swiftui-liquid-glass`, `swiftui-performance`, `app-resizability` |
 | [Symbols](https://developer.apple.com/documentation/Symbols) | Apply universal animations to symbol-based images. | `sf-symbols` |
 | [TranslationUIProvider](https://developer.apple.com/documentation/TranslationUIProvider) | Provide UI for translations of text people select. | gap: docs MCP |
 | [Trust Insights](https://developer.apple.com/documentation/TrustInsights) | Evaluate transactions for potential coercive activity while preserving people’s privacy. | `trustinsights` |
@@ -53,7 +53,7 @@ Generated 2026-12-24 from https://developer.apple.com/tutorials/data/documentati
 | [TVMLKit JS](https://developer.apple.com/documentation/tvmljs) (deprecated) | Create tvOS client-server apps using web technologies to stream media and respond to events. | gap: docs MCP |
 | [TVMLKit](https://developer.apple.com/documentation/TVMLKit) (deprecated) | Create client-server apps by incorporating JavaScript and TVML files in your binary app. | gap: docs MCP |
 | [TVUIKit](https://developer.apple.com/documentation/TVUIKit) | Show common user interface elements from Apple TV in your native app. | gap: docs MCP |
-| [UIKit](https://developer.apple.com/documentation/UIKit) | Construct and manage a graphical, event-driven user interface for your iOS, iPadOS, or tvOS app. | `swiftui-uikit-interop`, `focus-engine` |
+| [UIKit](https://developer.apple.com/documentation/UIKit) | Construct and manage a graphical, event-driven user interface for your iOS, iPadOS, or tvOS app. | `swiftui-uikit-interop`, `focus-engine`, `app-resizability` |
 | [USDKit](https://developer.apple.com/documentation/USDKit) | Author, compose, and manipulate Universal Scene Description content from Swift. | `usdkit` |
 | [VisionEntitlementServices](https://developer.apple.com/documentation/VisionEntitlementServices) | Inspect an app’s visionOS Enterprise license state and its approved managed entitlements. | gap: docs MCP |
 | [visionOS](https://developer.apple.com/documentation/visionOS) | Create a new universe of apps and games for Apple Vision Pro. | `visionos` |
@@ -76,7 +76,7 @@ Generated 2026-12-24 from https://developer.apple.com/tutorials/data/documentati
 | [Apple Maps Server API](https://developer.apple.com/documentation/AppleMapsServerAPI) | Reduce API calls and conserve device power by streamlining your app’s georelated searches. | `mapkit` |
 | [Apple Pencil](https://developer.apple.com/documentation/ApplePencil) | Enhance your iPad app’s user experience by supporting drawing, handwriting, and other features of Apple Pencil. | `pencilkit` |
 | [Application Services](https://developer.apple.com/documentation/applicationservices) | Perform common application tasks. | gap: docs MCP |
-| [App Intents](https://developer.apple.com/documentation/AppIntents) | Make content and actions discoverable by Apple Intelligence and support system experiences like Siri, Spotlight, Shortcuts, and widgets. | `app-intents`, `siri-app-integration` |
+| [App Intents](https://developer.apple.com/documentation/AppIntents) | Make content and actions discoverable by Apple Intelligence and support system experiences like Siri, Spotlight, Shortcuts, and widgets. | `app-intents`, `app-intents-specialist`, `app-intents-whats-new-27`, `siri-app-integration` |
 | [Apple School Manager and Apple Business APIs](https://developer.apple.com/documentation/apple-school-and-business-manager-api) | Automate device management actions and access data about devices that enroll using Automated Device Enrollment with the Apple School Manager and Apple Business APIs. | gap: docs MCP |
 | [AppMigrationKit](https://developer.apple.com/documentation/AppMigrationKit) | Perform a one-time transfer of your app’s on-device data to or from a device running another platform. | `appmigrationkit` |
 | [App Store Receipts](https://developer.apple.com/documentation/AppStoreReceipts) | Validate app and In-App Purchase receipts with the App Store. | `storekit` |
@@ -179,7 +179,7 @@ Generated 2026-12-24 from https://developer.apple.com/tutorials/data/documentati
 | [Tabular Data](https://developer.apple.com/documentation/TabularData) | Import, organize, and prepare a table of data to train a machine learning model. | gap: docs MCP |
 | [TelephonyMessagingKit](https://developer.apple.com/documentation/TelephonyMessagingKit) | Send and receive standards-based messages over cellular networks. | gap: docs MCP |
 | [TipKit](https://developer.apple.com/documentation/TipKit) | Display tips that help people discover features in your app. | `tipkit` |
-| [Translation](https://developer.apple.com/documentation/Translation) | Translate text in your app from one language to another. | `natural-language` |
+| [Translation](https://developer.apple.com/documentation/Translation) | Translate text in your app from one language to another. | `natural-language`, `translation-coordinator` |
 | [TV Services](https://developer.apple.com/documentation/TVServices) | Display content and descriptions, provide channel guides, and support multiple users on Apple TV. | gap: docs MCP |
 | [User Notifications](https://developer.apple.com/documentation/UserNotifications) | Push user-facing notifications to the user’s device from a server, or generate them locally from your app. | `push-notifications` |
 | [User Notifications UI](https://developer.apple.com/documentation/UserNotificationsUI) | Customize the interface that displays local and remote notifications. | `push-notifications` |
@@ -218,13 +218,13 @@ Generated 2026-12-24 from https://developer.apple.com/tutorials/data/documentati
 | [Swift Playgrounds](https://developer.apple.com/documentation/swift-playgrounds) | Learn to write apps, repurpose sample code, create, and share learning experiences in Swift Playgrounds. | gap: docs MCP |
 | [Synchronization](https://developer.apple.com/documentation/Synchronization) | Build synchronization constructs using low-level, primitive operations. | gap: docs MCP |
 | [Technotes](https://developer.apple.com/documentation/Technotes) | Learn about specific development topics through these in-depth technical articles. | gap: docs MCP |
-| [Swift Testing](https://developer.apple.com/documentation/Testing) | Create and run tests for your Swift packages and Xcode projects. | `swift-testing` |
-| [Xcode](https://developer.apple.com/documentation/Xcode) | Build, test, and submit your app with Apple’s integrated development environment. | `debugging-instruments`, `ios-simulator`, `local-build` |
+| [Swift Testing](https://developer.apple.com/documentation/Testing) | Create and run tests for your Swift packages and Xcode projects. | `swift-testing`, `modernize-tests` |
+| [Xcode](https://developer.apple.com/documentation/Xcode) | Build, test, and submit your app with Apple’s integrated development environment. | `debugging-instruments`, `xctrace`, `audit-xcode-security-settings`, `ios-simulator`, `device-interaction`, `local-build` |
 | [Swift packages](https://developer.apple.com/documentation/swift-packages) | Create reusable code, organize it in a lightweight way, and share it across Xcode projects and with other developers. | gap: docs MCP |
 | [Xcode Cloud](https://developer.apple.com/documentation/Xcode-Cloud) | Automatically build, test, and distribute your apps with Xcode Cloud to verify changes and create high-quality apps. | `local-build` |
 | [XcodeKit](https://developer.apple.com/documentation/XcodeKit) | Create extensions to add commands to the Xcode source editor. | gap: docs MCP |
 | [xcselect](https://developer.apple.com/documentation/xcselect) | Access the path of the macOS SDK available on the host system. | gap: docs MCP |
-| [XCTest](https://developer.apple.com/documentation/XCTest) | Create and run unit tests, performance tests, and UI tests for your Xcode project. | `swift-testing` |
+| [XCTest](https://developer.apple.com/documentation/XCTest) | Create and run unit tests, performance tests, and UI tests for your Xcode project. | `swift-testing`, `modernize-tests` |
 | [XCUIAutomation](https://developer.apple.com/documentation/XCUIAutomation) | Replicate sequences of interactions and make sure that your app’s user interface behaves as intended. | `swift-testing`, `device-interaction` |
 
 ## Graphics and Games

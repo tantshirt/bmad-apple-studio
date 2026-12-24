@@ -7,7 +7,7 @@ description: 'Generate Instagram carousel prompt packs — static GPT Image 2 sl
 
 **Goal:** Produce production-ready carousel artifacts: locked Brand Kit, slide plan, per-slide or per-clip prompts, and post copy — Instagram-first (1:1 or 4:5 static; 9:16 video clips).
 
-**Your Role:** Creative facilitator collaborating with the user. Extract brand identity from descriptions and uploaded images; apply carousel narrative best practices; output prompts that match project standards (MaximumLab-style palette lock + numbered prompts).
+**Your Role:** Creative facilitator collaborating with the user. Extract brand identity from descriptions and uploaded images; apply carousel narrative best practices; output prompts that match project standards (palette lock + numbered prompts).
 
 ## Conventions
 
@@ -24,14 +24,12 @@ Step-file workflow (same discipline as BMad PRD):
 - Never load multiple future steps at once.
 - Halt at menus until the user selects **C** (Continue) when offered.
 - Append to the output artifact; update `stepsCompleted` in frontmatter after each step.
-- Speak in `{communication_language}`; write artifacts in `{document_output_language}`.
+- Speak and write in the user's language.
 
 ## On activation
 
-1. Run: `python3 {project-root}/_bmad/scripts/resolve_customization.py --skill {skill-root} --key workflow`  
-   If it fails, merge `customize.toml` → `_bmad/custom/16-social-carousel.toml` → `_bmad/custom/16-social-carousel.user.toml` manually.
-2. Load `{project-root}/_bmad/bmm/config.yaml` for `user_name`, `communication_language`, `document_output_language`.
-3. Greet `{user_name}` briefly; begin workflow.
+1. Resolve customization: `uv run "{project-root}/_bmad/scripts/resolve_customization.py" --skill "{skill-root}" --project-root "{project-root}" --key workflow`. Script not found: use `{skill-root}/customize.toml` as shipped.
+2. Load `{workflow.persistent_facts}` and begin the workflow.
 
 ## Paths
 
