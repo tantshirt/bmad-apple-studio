@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+- New skill `ios-game-market-test`: plan a small paid ad test for an iOS game, read the result with honest ranges, and re-test after one fix. It comes with sourced iOS benchmarks, a calculator and a one-page test card. A person approves all spending.
+
 ## 1.3.0
 
 - One setup script: `setup.sh` installs the public skills and writes the MCP servers. A source that fails is listed at the end, not fatal.

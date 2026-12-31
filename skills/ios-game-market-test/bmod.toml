@@ -1,0 +1,8 @@
+[skill]
+bmod = "bmod-apple"
+source = "github:tantshirt/bmad-apple-studio/skills"
+
+[skill.help]
+phase = "validate"
+when = "Small paid ad test for an iOS game: plan it, read it, re-test after a fix, decide whether to spend more"
+not_when = "Large campaigns, making the ads (apple-agent-studio), store listing work (apple-agent-launch)"
