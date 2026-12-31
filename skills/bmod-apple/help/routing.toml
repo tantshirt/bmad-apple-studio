@@ -47,3 +47,10 @@ kind = "intent"
 when = "Write or open a PR, PR description, commit message"
 recommend = "pr-style"
 why = "Plain titles, what changed and how we know it works, screenshots and GIFs, a Not verified line, a closing ask, and no AI attribution."
+
+[[routes]]
+kind = "intent"
+when = "Test an iOS game with a small ad budget, read ad test results, day-1 return, cost per player, whether to spend more on ads"
+recommend = "ios-game-market-test"
+alt = ["apple-agent-studio"]
+why = "Sets pass and fail lines before spending, reads results as ranges, and leaves every spend to the owner."

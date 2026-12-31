@@ -60,6 +60,16 @@ Then open Claude Code in the folder:
 
 Party mode groups: `design-council` and `apple-team` (John, Winston, Kit, Sally, Lux, Reel, Tess).
 
+## Testing an iOS game with a little ad money
+
+`ios-game-market-test` answers two questions before you build more of a game: do strangers install it cheaply, and do they come back the next day?
+
+1. **Plan:** one country, one ad channel, one version. The pass and fail lines are written down before any money is spent.
+2. **Read:** a range beside every result, and "not enough data" when that is the honest answer.
+3. **Re-test:** one fix at a time, compared with the last round.
+
+It prepares campaigns. A person approves every launch, budget and increase.
+
 ## Writing PRs
 
 Every agent writes PRs and commits with `pr-style`:
@@ -74,13 +84,13 @@ A repo's own PR template still wins on structure.
 
 ## What gets installed
 
-**From this repo (23 skills):**
+**From this repo (24 skills):**
 
 | Area | Skills |
 |---|---|
 | Agents | `apple-agent-kit`, `apple-agent-launch`, `apple-agent-studio`, `apple-agent-tester` |
 | Design | `design-council`, `ui-auditor`, `theming`, `app-icon`, `cwb-mobile-ui` |
-| Product and shipping | `cwb-ship-coach`, `cwb-onboarding`, `cwb-monetization`, `cwb-local-first`, `cwb-app-launch`, `cwb-ai-image-flow`, `local-build` |
+| Product and shipping | `cwb-ship-coach`, `cwb-onboarding`, `cwb-monetization`, `cwb-local-first`, `cwb-app-launch`, `cwb-ai-image-flow`, `local-build`, `ios-game-market-test` |
 | Content | `studio`, `studio-director`, `image-gpt2`, `16-social-carousel`, `17-cinematic-scene-workflow`, `18-hyperframes-assembly` |
 | Writing | `pr-style` |
 
